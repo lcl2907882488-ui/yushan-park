@@ -1,0 +1,45 @@
+#intro #invite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(91vw,490px);gap:clamp(6px,2vw,12px);top:calc(88% - var(--foot)*.45)}
+#intro #invite button{flex-direction:column;gap:4px;padding:10px 1px;font-size:clamp(16px,4.8vw,22px)}
+#intro #invite button svg{width:30px;height:26px}
+#intro #invite #gardenEnter svg{width:26px}
+#gardenHere{position:absolute;left:var(--edge);bottom:16px;z-index:2;color:#fff;background:#143d36e0;border:1px solid #fff6;border-radius:6px;padding:0 14px;opacity:var(--chrome,1)}
+@media(min-aspect-ratio:6/5){
+ #intro #invite{width:44vw;gap:1vw;top:72%}
+ #intro #invite button{font-size:clamp(15px,1.55vw,25px);padding:10px 0}
+}
+@media(min-width:1120px) and (min-aspect-ratio:6/5){#intro #invite button{flex-direction:row;gap:.55vw;padding:14px 0}}
+@media(max-height:510px) and (min-aspect-ratio:6/5){#intro #invite{top:77%}#intro #invite button{font-size:14px}#intro #invite button svg{display:none}}
+#garden{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden;border-radius:0;padding:0;background:radial-gradient(ellipse at 49% 41%,#fffcf3,#e6e9de);color:var(--jade);isolation:isolate}
+#garden[open]{display:grid;grid-template-rows:auto 1fr auto}
+#garden:before{z-index:-1}
+.gardenBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:max(10px,env(safe-area-inset-top)) var(--edge) 5px}
+#gardenBack{justify-self:start}
+#garden .lang{justify-self:end}
+#gardenTitle{font-size:clamp(26px,3vw,40px);margin:0;line-height:1.25}
+#gardenStage{position:relative;min-height:0}
+#gardenCanvas,#gardenCanvas canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;cursor:grab;background-size:cover;background-position:center}
+#gardenCanvas canvas:active{cursor:grabbing}
+#gardenLoading{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;text-align:center;padding:10px 20px;border-radius:6px;background:#f6f5edf0;font-size:17px}
+#gardenLoading button{display:block;margin:6px auto;background:var(--jade);color:white;padding:0 15px;border-radius:5px}
+#garden.ready #gardenLoading,#garden:not(.ready) #gardenTools,#garden.fallback #gardenViews,#garden.fallback #gardenHint{display:none}
+#gardenTools{position:absolute;right:var(--edge);bottom:10px;display:flex;gap:1px;color:var(--jade);box-shadow:0 2px 14px #112f2315;border-radius:7px;overflow:hidden;background:#bac6bb}
+#gardenTools button{font-size:24px;background:#faf9f1f5}
+#gardenFoot{width:min(92vw,680px);margin:0 auto;padding:8px 0 max(15px,env(safe-area-inset-bottom))}
+#gardenInfo{display:flex;align-items:center;justify-content:space-between;margin:0 4px 9px}
+#gardenInfo h3{font-size:clamp(27px,3vw,38px)}
+#gardenInfo button{color:#893c2b}
+#gardenViews{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border:1px solid #194f4833;border-radius:9px;background:#fffdf58c}
+#gardenViews button{border-radius:6px;padding:0;font-size:clamp(16px,4vw,20px)}
+#gardenViews [aria-current=true]{background:var(--jade);color:white}
+#gardenHint{font-size:15px;color:#49635a;text-align:center;margin:10px 0 0}
+@media(min-width:800px){#gardenTools{flex-direction:column;bottom:50%;transform:translateY(50%)}#gardenTools button{width:48px;height:48px}}
+@media(max-height:530px) and (min-aspect-ratio:6/5){
+ #garden[open]{grid-template-rows:auto 1fr;grid-template-columns:1fr 165px}
+ #garden .gardenBar{grid-column:1/-1;padding:3px 18px}#gardenFoot{width:100%;padding:0 12px;align-self:center}
+ #gardenViews{grid-template-columns:1fr 1fr;gap:0}#gardenViews button:first-child{grid-column:1/-1}#gardenInfo{flex-direction:column;margin:0}#gardenInfo h3{font-size:21px}
+ #gardenHint{display:none}#gardenTools{right:auto;bottom:6px;left:6px;transform:none;flex-direction:row}
+}
+html[lang=en] #gardenViews button{font-size:clamp(13px,3.4vw,17px)}
+#gardenVersion{position:absolute;top:8px;left:var(--edge);font-size:14px;color:#39584e;background:#f6f5ede3;border-radius:4px;padding:4px 8px;z-index:1;pointer-events:none}
+#gardenCanvas{background-repeat:no-repeat}
+@media(max-height:530px){#gardenVersion{top:2px;left:6px;font-size:12px}}

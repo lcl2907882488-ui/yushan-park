@@ -1,0 +1,176 @@
+@font-face{font-family:kai;src:url(media/kai.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:brush;src:url(media/brush.woff2) format('woff2');font-display:swap}
+:root{--ui:kai,"PingFang SC","Microsoft Yahei",sans-serif;--serif:brush,kai,sans-serif;--paper:#f6f5ed;--rule:1px solid #2949422c;--jade:#194f48;--red:#983d2f}
+body,body :is(main,dialog) *:not(svg,path,use){font-family:var(--ui)!important;font-weight:700!important;letter-spacing:0}
+body :is(main,dialog) :is(h1,h1 *,h2,h3,.stageArt strong,#title,#poi,#seal[aria-pressed=true],#disc h3,#hue){font-family:var(--serif)!important;font-weight:400!important}
+html[lang=en] body :is(main,dialog) :is(h2,h3,#poi,#title,#disc h3){font-family:var(--ui)!important;font-weight:700!important}
+body :is(button,a,select,textarea,summary){font-size:18px;line-height:1.35}
+#intro header button,#field header button,#guide .guidehead button,#guide .guidehead .lang,#walk #actions button,#marks button,#closeup,#opera form,#opera form .lang,#editor .send button,#colors #origin,#utility a,#tools button,details summary{font-size:18px;letter-spacing:0}
+#phone{margin-left:36px}
+#intro h1{letter-spacing:.01em;font-size:min(19vw,11svh);padding-right:.28em}
+#intro h1 b{transform:none}
+#name p{font-size:18px;letter-spacing:.12em}
+#intro #invite button{font-size:21px;border-radius:7px;padding:10px 16px;gap:7px;min-height:54px;border:1px solid #e9f6ee88}
+#intro #invite #enter{background:#f9f4e7;color:#18453e}
+#intro #invite #enter svg{color:inherit}
+#invite{gap:14px}
+#invite i{display:none}
+#walk #title{font-size:clamp(38px,5.8dvh,66px);line-height:1.2;margin:10px 0}
+#copy,#lens p,#history p,#colorStory,#collected p,#mobile p{font-size:19px;line-height:1.62;letter-spacing:.01em;min-height:0}
+#eyebrow,#time,#phase{font-size:17px}
+#time:after{content:" / 04"}
+#walk #marks{gap:5px}
+#walk #marks button{border-radius:5px;min-height:46px}
+#walk #marks button[aria-current=true],#stops button[aria-current=true]{background:var(--jade);color:white}
+#marks button:before{display:none}
+#actions #trace{padding-inline:10px;border-radius:5px}
+#field .plane{inset:0}
+.plane img{object-fit:cover}
+.plane .model{opacity:0;object-fit:contain;background:#eeebde;transition:opacity .24s}
+.detail .plane .model{opacity:1}
+#walk.detail #field:after{background:none}
+#walk.detail #field :is(header,#zoom){color:var(--jade);text-shadow:none;filter:none}
+#walk.detail #zoom{background:#fff9;border-radius:50%}
+#lens #macro img{object-fit:contain;transform:none}
+#guide .guidehead,#guide #routes{background:#e6ede6}
+#guide .guidehead h2{font-size:31px}
+#guide #routes button{font-size:19px;min-height:47px}
+#guide #routes button[aria-pressed=true]:after{width:58%;height:3px}
+#guide #stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;margin:0;gap:6px;background:var(--paper);overflow:visible}
+#guide #stops button{font-size:17px;gap:5px;border-radius:4px;line-height:1.22;white-space:normal;padding:4px}
+#guide #stops button:not([aria-current=true]){background:#e4ebe4}
+#guide #stops small{font-size:15px}
+#stops button[aria-current=true] small{color:inherit}
+#choose{display:none}
+#guide #poi{font-size:39px;line-height:1.16;margin:2px 0 9px}
+#duration{margin:0 0 15px;flex-wrap:wrap}
+#start,#routeNote,#counter,#counter b,#disc small,#clock,#editor #tip,#count,#north,#hex{font-size:16px;color:#425e56}
+#distance{font-size:24px;display:block;line-height:1.5;text-decoration:none}
+#amap{font-size:18px;min-height:46px}
+#routeNote{margin:-12px 0 12px;color:var(--red)}
+#routeNote:empty,#tools:has([hidden]){display:none}
+#picture{margin-bottom:0}#photos button{flex-basis:100%;height:clamp(185px,31vh,390px)}
+#album{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#album button,#choose button{font-size:30px;color:var(--jade)}
+#counter{margin:0;flex:1}#counter b{white-space:nowrap}
+#guide #seal{font-size:18px;width:52px;height:52px}
+#guide #seal[aria-pressed=true]{font-size:29px}
+#guide #points b{font-size:17px}#guide #points strong{font-size:18px}
+#roads span{font-size:14px}
+#history p:empty{display:none}
+#disc small,#clock{color:#d0e4db}
+#opera #disc h3{font-size:32px}
+#opera .stageArt{height:clamp(124px,22dvh,213px)}
+#opera .stageArt strong{font-size:42px;top:28%}
+#opera #verse button{font-size:19px}
+#performances h4{font-size:17px;color:#ecc789;margin:12px 0 6px}
+#performances a{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #ffffff32;min-height:49px;color:#fffcf3;font-size:18px}
+#performances small{margin-left:auto;color:#c3dad0;font-size:16px;text-align:right}
+#mobile canvas{width:min(100%,310px);display:block;margin:10px auto}
+#mobile p{margin:12px auto}
+#guide .guidehead #home{color:var(--jade)}
+#guide #history summary,#guide #road summary{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+@media(min-width:840px) and (min-aspect-ratio:6/5){
+ #intro h1{font-size:min(9vw,16vh)}
+ #name,#invite{left:26%}
+ #intro #invite button{font-size:clamp(19px,1.6vw,26px);padding:13px clamp(12px,1.4vw,24px)}
+ #intro header button,#field header button,#guide .guidehead button,#guide #routes button{font-size:20px}
+ #walk{grid-template-columns:minmax(0,59fr) minmax(0,41fr)}
+ #walk article{padding:6vh clamp(20px,3vw,64px) 6vh;justify-content:center}
+ #walk nav{order:-1;border-top:0;border-bottom:var(--rule);padding:0 0 16px}
+ #story{margin:auto 0}
+ #copy{font-size:clamp(20px,1.56vw,26px);max-width:21em;line-height:1.7}
+ #walk #title{font-size:clamp(44px,4.5vw,80px);margin:23px 0}
+ #walk #actions{border-top:var(--rule);padding-top:16px;margin:0;flex-wrap:wrap}
+ #guide{--g:2.15vw}
+ #guide .guidehead h2{font-size:38px}
+ #guide #routePanel{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+ #guide #routes{width:min(650px,65%)}
+ #guide #routes button{height:57px}
+ #guide #stops:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #guide #journal{container-type:inline-size}
+ @container(max-width:470px){#guide #stops{grid-template-columns:repeat(2,minmax(0,1fr))}#guide #stops button{font-size:16px}}
+ #guide #entry{padding-top:22px}
+ #guide #start{font-size:17px}
+}
+@media(max-width:839px),(max-aspect-ratio:6/5){
+ #guide #stops,#phone,#guide #poi{display:none}
+ #choose{display:flex;position:sticky;top:0;z-index:4;gap:4px;padding-block:7px;background:var(--paper);align-items:center;border-bottom:var(--rule)}
+ #choose select{color:var(--jade);background:#e2ece4;border:none;font-size:20px;flex:1;min-width:0;text-align:center;text-align-last:center;min-height:46px;border-radius:5px;padding:0 7px}
+ #guide #chart{height:clamp(176px,27dvh,300px)}
+ #guide #photos button{height:clamp(165px,50vw,300px)}
+ #guide .guidehead .lang{margin-left:4px}
+ #guide #entry{padding-top:12px}
+ #walk article{padding:16px var(--edge) var(--foot)}
+ #walk #copy{min-height:3.1em;font-size:18px}
+ #walk #actions{margin:7px 0}
+ #walk #actions button{font-size:17px}
+ #walk #title{margin:6px 0;font-size:38px}
+ #walk #eyebrow{min-height:25px}
+ #guide #amap{padding:0 12px;font-size:17px}
+ #guide #distance{font-size:22px}
+ #guide #pocket svg,.guidehead .lang svg{display:none}
+ #guide .guidehead{padding-top:max(7px,env(safe-area-inset-top))}
+ #intro #invite button{font-size:19px;padding:8px 13px}
+ #intro #invite svg{width:26px}
+ #intro #name p{font-size:16px}
+ html[lang=en] #guide .guidehead h2{font-size:22px}
+ html[lang=en] #guide #stopMenu{font-size:16px}
+}
+@media(max-width:370px){
+ #guide .guidehead h2{font-size:25px}
+ #guide .guidehead button,#guide .guidehead .lang,#intro header button,#field header button,#guide #routes button{font-size:16px}
+ #intro #invite button{font-size:17px;padding:8px 10px}
+ #actions svg,#intro .lang svg,#field .lang svg,#guide #amap svg{display:none}
+ #guide #distance{font-size:20px}
+ #guide #start{font-size:15px}
+ #guide #stops small,#counter svg{display:none}
+ #performances a{font-size:16px}
+ html[lang=en] #guide .guidehead h2{font-size:18px}
+}
+@media(max-height:620px){#walk #title{font-size:32px;margin:3px 0}#walk #copy{font-size:17px;line-height:1.45}#walk nav{padding-top:2px}#walk #actions{margin:2px 0}}
+@media(max-height:510px) and (min-aspect-ratio:6/5){#walk article{overflow:auto}#guide #routePanel{display:grid}#guide #journal{overflow-y:auto}#guide #chart{height:100%}}
+@media(hover:hover){#guide #stops button:not([aria-current=true]):hover,#walk #marks button:not([aria-current=true]):hover{background:#d4e3d7}#intro #invite button:hover{box-shadow:0 4px 16px #10292144}#performances a:hover{color:#ecc789}}
+#mobile form{position:relative;z-index:1}
+#mobile #previewPhone{min-height:48px;margin:18px 0 0;width:100%;background:var(--jade);color:white;border-radius:5px}
+#mobile.preview{width:min(440px,96vw);padding:0 15px 15px;border-radius:18px;background:#103e39;color:#f6f5ed}
+#mobile.preview form{height:54px;margin:0 8px}
+#mobile.preview h3{font-size:22px}
+#mobile.preview #qr,#mobile.preview p,#mobile.preview #previewPhone{display:none}
+#mobile iframe{width:100%;height:min(805px,calc(94dvh - 75px));border:0;border-radius:7px;display:block}
+#guide .guidehead{min-height:54px}
+#guide #stops small{opacity:1}
+#guide #history p{font-size:18px;line-height:1.7}
+#guide #stops [aria-current=true] small{color:#fff}
+#guide #road summary:after,#guide #history summary:after{font:700 24px/1 var(--ui)}
+#guide #collected div button{font-size:18px}
+#guide #collected h3{display:none}
+#guide #collected{padding-top:15px}
+#guide #utility a{font-size:17px}
+#north{background:#f6f5eddf}
+#performances h4{letter-spacing:.08em}
+#opera form{position:sticky;top:0;inset-inline:auto;background:#142e2d;gap:9px;min-height:48px;padding:0 12px 0 20px}
+#opera .stageArt{height:clamp(100px,19dvh,186px)}
+#opera .stageArt strong{top:10%;font-size:36px}
+#opera #player{margin:0}
+#opera #disc{margin:6px 0 0}
+#opera .stageArt:after{background:linear-gradient(transparent 40%,#142e2d 100%),linear-gradient(90deg,transparent 55%,#0b201f77)}
+#opera #transport b{font-size:13px}
+@media(max-width:400px){#guide .guidehead button,#guide .guidehead .lang{font-size:16px}#guide .guidehead h2{font-size:26px}#guide .guidehead .lang{min-width:34px}#guide .guidehead{padding-inline:12px}}
+@media(max-width:350px){#guide .guidehead h2{font-size:23px}#guide .guidehead .lang{font-size:15px}#guide .guidehead #home{font-size:15px}#guide #amap{padding:0 9px}}
+#intro #phone{margin-left:auto}
+#intro #phone+.lang{margin-left:clamp(14px,3vw,40px);margin-right:clamp(14px,3vw,40px)}
+@media(max-width:839px),(max-aspect-ratio:6/5){#intro #phone+.lang{margin-left:auto}}
+@media(max-height:510px) and (min-aspect-ratio:6/5){#intro h1{font-size:9vw}#intro #name p{font-size:15px}#intro #invite button{min-height:44px;font-size:16px;padding:6px 9px}}
+#intro #dish{transform:translate(-50%,-54%);width:var(--size);height:var(--size)}
+#intro #broth{inset:0;mask-image:none;-webkit-mask-image:none}
+#intro #sticks{inset:0;width:100%;transform-origin:42% 48%}
+#intro .shadow{top:73%;left:22%;width:62%;height:13%}
+#intro #dish:before{inset:68% 5% 12%}
+#intro #dish:after{inset:65% 0% 9%}
+#intro .pool{display:none}
+#intro .drop{top:54%;left:32%;width:19%}
+#intro .glint{left:73%;top:19%;width:6%}
+#intro .steam{top:21%;left:21%;width:45%;height:39%;opacity:.51}
+@media(max-width:839px),(max-aspect-ratio:6/5){#intro{--size:min(107vw,58svh)}}
+@media(min-width:840px) and (min-aspect-ratio:6/5){#intro #dish{top:55%}#intro #pull{left:48%;width:52%}}
