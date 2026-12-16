@@ -1,11 +1,11 @@
 'use strict';
 const message=$('#message'),proof=$('#postcard'),memo={},card=document.createElement('canvas'),ink=card.getContext('2d');
 card.width=1080;card.height=1536;
-let suggestion=0,timer,saved=true;
+let suggestion=0,timer,saved=true,originalPic;
 const storageKey=()=>L('yushan.card.3.','yushan.card.en.')+places[page].file;
 function render(){
  clearTimeout(timer);
- const p=places[page],pic=planes[page].querySelector('img');
+ const p=places[page],pic=originalPic?.naturalWidth?originalPic:planes[page].querySelector('img');
  if(!pic.naturalWidth){$('#tip').textContent=L('图片还在加载','Image loading…');return}
  const ctx=ink;
  ctx.fillStyle='#eff5f3';ctx.fillRect(0,0,1080,1536);
@@ -39,6 +39,10 @@ function draft(){
 }
 $('#write').onclick=()=>{
  const key=storageKey();suggestion=0;
+ proof.removeAttribute('src');$('#save').disabled=true;originalPic=new Image();
+ originalPic.onload=()=>{if(editor.open)render()};
+ originalPic.src=media(places[page].file,'webp');
+ planes[page].firstChild.addEventListener('load',()=>{if(editor.open)render()},{once:true});
  let value=memo[key];
  if(value===undefined)try{value=localStorage.getItem(key)}catch{}
  message.value=value??places[page].lines[0];

@@ -29,7 +29,7 @@ let route=0,site='ao',ids=[],seals=new Set(),savedLocally=true;
 try{seals=new Set(JSON.parse(localStorage.getItem('yushan.seals.4')||'[]').filter(id=>Object.hasOwn(sites,id)))}catch{}
 const amap=word=>'https://uri.amap.com/search?keyword='+encodeURIComponent('昆山市 '+word)+'&city='+encodeURIComponent('昆山')+'&view=map&src=yushanguide&callnative=0';
 const link=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+'</a>';
-$('#area').src=media('area','webp');$('#drama').src=media('pacteurs','webp');
+
 $('#routes').innerHTML=routes.map(r=>'<button>'+r[0]+'</button>').join('');
 all('#routes button').forEach((b,i)=>b.onclick=()=>{if(route!==i)tour(i)});
 const project=k=>[(sites[k][2]-120.936)*95000,(31.397-sites[k][3])*111100];
@@ -115,6 +115,7 @@ function catalog(on){
 }
 $('#pocket').onclick=()=>catalog(pocket.hidden);$('#resume').onclick=()=>catalog(false);
 function showGuide(n,id){
+ showPhoto($('#area'),'area','high');
  if(drag)cancelLift();stopHint();
  if(!guide.open)guide.showModal();catalog(false);tour(n,id);syncNav();
 }
@@ -148,6 +149,7 @@ function music(on){
  if(on){if(!trackK.playing())trackK.play()}else{trackK.pause();isPlaying=false;labels();cancelAnimationFrame(playFrame)}
 }
 function listen(){
+ showPhoto($('#drama'),'pacteurs');
  stopHint();if(!opera.open){opera.showModal();opera.scrollTop=0}if(!wanted)music(true);tick()
 }
 function seek(t){

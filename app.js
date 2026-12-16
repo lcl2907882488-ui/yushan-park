@@ -11,16 +11,33 @@ const places=[
 const intro=$('#intro'),walk=$('#walk'),field=$('#field'),track=$('#track'),pull=$('#pull'),editor=$('#editor');
 let page=0,detail=false,viewer=null,toastId,mode='cover',drag=null,motion=0,lift=0;
 const tell=text=>{clearTimeout(toastId);$('#status').textContent=text;toastId=setTimeout(()=>$('#status').textContent='',2600)};
-track.innerHTML=places.map((p,i)=>'<figure><div class="plane"><img alt="'+p.title+'" src="'+media(p.file,'webp')+'" draggable="false"><img class="model" alt="'+p.title+'" src="'+media('model'+i,'webp')+'" draggable="false"></div></figure>').join('');
+track.innerHTML=places.map((p,i)=>'<figure><div class="plane"><img alt="'+p.title+'" data-key="'+p.file+'" draggable="false"><img class="model" alt="'+p.title+'" data-key="model'+i+'" draggable="false"></div></figure>').join('');
 $('#marks').innerHTML=places.map(p=>'<button aria-label="'+p.time+' '+p.title+'">'+p.phase+'</button>').join('');
 const marks=all('#marks button'),planes=all('.plane');
 const gallery=EmblaCarousel(field,{container:track,watchSlides:false,loop:false,align:'start',duration:reduced.matches?0:24,watchDrag:(api,e)=>mode==='walk'&&!e.target.closest('button,header,input,#overlap')});
+// Keep image URLs out of the hidden carousel until the visitor enters.
+const sizes=window.yuFast?.sizes||{};
+function previewURL(key){return sizes[key]?'small/'+key+'.webp':media(key,'webp')}
+function showPhoto(img,key,priority='auto'){
+ if(!img||img.dataset.loaded===key)return;
+ img.dataset.loaded=key;img.dataset.key=key;img.fetchPriority=priority;
+ img.onerror=()=>{
+  if(img.getAttribute('src')!==media(key,'webp')){img.src=media(key,'webp');return}
+  delete img.dataset.loaded;img.onerror=null
+ };
+ img.src=previewURL(key);
+}
+function loadPlace(i,model=false){
+ const img=planes[i]?.children[+model];
+ if(img)showPhoto(img,img.dataset.key,'high')
+}
 function position(){
  places.forEach((p,i)=>planes[i].firstChild.style.objectPosition=(p.x*100)+'% '+(p.y*100)+'%');
 }
 window.addEventListener('blur',()=>{if(drag)cancelLift()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)cancelLift()});
 function story(animated=true){
+ if(mode==='walk')loadPlace(page,detail);
  const p=places[page];
  walk.classList.toggle('detail',detail);
  $('#time').textContent=p.time;$('#phase').textContent=L('园中四景','The park');$('#title').textContent=p.title;$('#copy').textContent=detail?p.explain:p.copy;
@@ -39,7 +56,7 @@ function select(){
  
 }
 gallery.on('select',select);
-function jump(i){if(i!==page)gallery.scrollTo(i,reduced.matches)}
+function jump(i){loadPlace(i);if(i!==page)gallery.scrollTo(i,reduced.matches)}
 marks.forEach((b,i)=>b.onclick=()=>jump(i));
 $('#trace').onclick=()=>{detail=!detail;story()};
 function zoom(){
@@ -47,8 +64,12 @@ function zoom(){
 }
 function enlarge(pic,host=document.body){
  if(viewer||!pic.naturalWidth)return;
- const list=host===document.querySelector('#guide')?all('#photos img').filter(p=>p.naturalWidth):[pic];
- viewer=new PhotoSwipe({appendToEl:host,index:list.indexOf(pic),dataSource:list.map(p=>({src:p.src,width:p.naturalWidth,height:p.naturalHeight,alt:p.alt})),bgOpacity:.96,arrowPrev:true,arrowNext:true,showHideAnimationType:reduced.matches?'none':'fade',zoomTitle:L('缩放','Zoom'),closeTitle:L('关闭','Close'),maxZoomLevel:4,imageClickAction:'zoom',tapAction:'toggle-controls'});
+ const list=host===document.querySelector('#guide')?all('#photos img').filter(p=>p.naturalWidth||sizes[p.dataset.key]):[pic];
+ const imageData=p=>{
+  const key=p.dataset.key,dim=sizes[key];
+  return {src:dim?media(key,'webp'):p.src,msrc:p.currentSrc||p.src,width:dim?.[0]||p.naturalWidth,height:dim?.[1]||p.naturalHeight,alt:p.alt}
+ };
+ viewer=new PhotoSwipe({appendToEl:host,index:list.indexOf(pic),dataSource:list.map(imageData),preload:[0,0],bgOpacity:.96,arrowPrev:true,arrowNext:true,showHideAnimationType:reduced.matches?'none':'fade',zoomTitle:L('缩放','Zoom'),closeTitle:L('关闭','Close'),maxZoomLevel:4,imageClickAction:'zoom',tapAction:'toggle-controls'});
  viewer.on('destroy',()=>viewer=null);viewer.init()
 }
 $('#zoom').onclick=zoom;track.addEventListener('click',e=>{if(!e.defaultPrevented&&mode==='walk')zoom()});
@@ -73,6 +94,7 @@ function paint(t){
  walk.style.setProperty('--chrome',clamp(b*3));
 }
 function finish(){
+ loadPlace(page);window.loadParkFonts?.();
  mode='walk';walk.style.clipPath='';walk.style.setProperty('--chrome',1);walk.classList.add('show');walk.inert=false;intro.inert=true;intro.hidden=true;syncNav();
  if(document.activeElement?.matches(':focus-visible'))$('#return').focus({preventScroll:true});
 }
@@ -90,7 +112,7 @@ function tween(to,duration,end){
 function enter(){
  stopHint();
  if(mode!=='cover')return;
- mode='entering';drag=null;
+ loadPlace(0);mode='entering';drag=null;
  tween(1.6,Math.round(815-405*lift),finish)
 }
 function cancelLift(){
@@ -103,7 +125,7 @@ function back(){
 let tap=false;function begin(e){tap=false;
  if(drag&&!e.isPrimary){cancelLift();return}
  if(mode!=='cover'||drag||!e.isPrimary||e.button!==0)return;
- stopHint();cancelAnimationFrame(motion);
+ stopHint();loadPlace(0);cancelAnimationFrame(motion);
  const distance=Math.max(95,Math.min(250,$('#dish').clientWidth*.435));
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:lift,distance,prev:e.clientY,last:e.timeStamp,speed:0};
  e.currentTarget.setPointerCapture(e.pointerId)

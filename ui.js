@@ -15,15 +15,19 @@ function buildEntry(id){
  $('#history').open=false;$('#history summary').textContent=L('景点介绍','About this stop');$('#extra').textContent=info[en?7:1];
  $('#routeNote').textContent=near(id)?L('步行至','To ')+L(target.endsWith('附近')?target:target+'附近',eng+' area'):'';
  const rail=$('#photos'),items=files.split(' ');
- rail.innerHTML=items.map(k=>'<button><img draggable="false" src="'+media(k,'webp')+'" alt="'+(captions[k]?L(...captions[k]):sites[id][0])+'"></button>').join('');
+ rail.innerHTML=items.map(k=>'<button><img draggable="false" data-key="'+k+'" alt="'+(captions[k]?L(...captions[k]):sites[id][0])+'"></button>').join('');
  rail.scrollLeft=0;
  const update=()=>{
   const i=Math.min(items.length-1,Math.max(0,Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+6)))),item=rail.children[i];
+  showPhoto(item.firstChild,items[i],'high');
   $('#prevPic').disabled=i===0;$('#nextPic').disabled=i===items.length-1;$('#counter').innerHTML=icon('images')+'<span>'+item.firstChild.alt+'</span><b>'+(i+1)+'　/　'+items.length+'</b>';
  };
  rail.onscroll=update;update();
  Array.from(rail.children).forEach(b=>b.onclick=()=>enlarge(b.firstChild,guide));
- function photoStep(n){rail.scrollBy({left:n*(rail.firstElementChild.offsetWidth+6),behavior:reduced.matches?'instant':'smooth'})}
+ function photoStep(n){
+  const next=Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+6))+n;
+  if(items[next])showPhoto(rail.children[next].firstChild,items[next],'high');
+  rail.scrollBy({left:n*(rail.firstElementChild.offsetWidth+6),behavior:reduced.matches?'instant':'smooth'})}
  $('#prevPic').onclick=()=>photoStep(-1);$('#nextPic').onclick=()=>photoStep(1);
 
 }
@@ -37,7 +41,7 @@ const zooms=[
 const lens=$('#lens');
 $('#closeup').onclick=()=>{
  const a=zooms[page];$('#lens h3').textContent=a[en?3:1];$('#lens p').textContent=a[en?4:2];
- const pic=$('#macro img');pic.src=media(a[0],'webp');pic.alt=$('#lens h3').textContent;
+ const pic=$('#macro img');showPhoto(pic,a[0],'high');pic.alt=$('#lens h3').textContent;
  lens.dataset.scene=String(page);lens.showModal();lens.scrollTop=0
 };
 $('#macro').onclick=()=>enlarge($('#macro img'),lens);

@@ -37,18 +37,42 @@ function gardenFailed(){
  engine?.dispose();engine=null;bundle=null;failed3d=true;
  garden.classList.remove('ready');garden.classList.add('fallback');setGardenView(gardenView)
 }
+async function modelBytes(){
+ if(!window.yuFast||typeof DecompressionStream==='undefined')return media('courtyard','glb');
+ const {model,bytes}=window.yuFast;
+ const download=async()=>{
+  const response=await fetch(model,{priority:'high'});
+  if(!response.ok||!response.body)throw Error('Model download '+response.status);
+  let received=0;
+  const progress=new TransformStream({transform(block,controller){
+   received+=block.length;
+   loading3d.textContent=L('正在载入园景 ','Loading garden ')+Math.min(99,Math.round(received/bytes*100))+'%';
+   controller.enqueue(block)
+  }});
+  const data=await new Response(response.body.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(data.byteLength!==window.yuFast.rawBytes)throw Error('Incomplete model');
+  return data
+ };
+ try{
+  const data=await download();
+  loading3d.textContent=L('正在绘制园景…','Drawing garden…');
+  return data
+ }catch{return media('courtyard','glb')}
+}
 async function loadGarden(){
  if(engine||loadingModel)return;
  loadingModel=true;failed3d=false;garden.classList.remove('fallback');stage3d.style.backgroundImage='';gardenLabels();
  try{
+  const data=modelBytes();
   if(!window.createGarden){
    bundle??=new Promise((ok,fail)=>{
     const s=document.createElement('script');s.src='vendor/garden.js';s.onload=ok;s.onerror=fail;document.head.append(s)
    });
    await bundle
   }
+  const source=await data;
   if(!garden.open)return;
-  engine=await window.createGarden(stage3d,media('courtyard','glb'),gardenFailed);
+  engine=await window.createGarden(stage3d,source,gardenFailed);
   if(!garden.open){engine.dispose();engine=null;return}
   engine.go(gardenView,true);garden.classList.add('ready')
  }catch(error){console.warn('Garden unavailable',error);gardenFailed()}
@@ -74,7 +98,7 @@ $('#renderView').onclick=()=>{
  const i=Math.max(gardenView-1,0);
  if(mode==='walk'){gallery.scrollTo(i,true);detail=false;story(false);leave();return}
  garden.close();stopHint();
- if(mode!=='walk'){paint(1.6);restoring=true;finish();restoring=false}
+ if(mode!=='walk'){gallery.scrollTo(i,true);loadPlace(i);paint(1.6);restoring=true;finish();restoring=false}
  gallery.scrollTo(i,true);detail=false;story(false);prior='park';
  try{history.replaceState({yu:'park',parent:'home'},'','#park')}catch{}
 };
