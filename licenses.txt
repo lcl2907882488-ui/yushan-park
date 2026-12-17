@@ -7,7 +7,7 @@
 老城地图 © OpenStreetMap contributors（ODbL），根据 2026-12-01 项目快照取舍重绘。https://www.openstreetmap.org/copyright
 老城照片来自项目赛方资料及政府公开资料，仅用于课程研究，外发前需确认授权。
 音乐取材于昆曲《牡丹亭·游园》传统曲牌〔皂罗袍〕，笛声数字拟奏。音色参考 Freesound #532520 f-r-a-g-i-l-e（CC0）竹笛单音，另行编排与合成，未嵌入演唱者音轨。剧目与唱段链接见 nav.js。
-二维码组件用于同网体验，QRCode for JavaScript © 2009 Kazuhiko Arase, MIT.
+一面之缘游园码使用二维码组件生成，QRCode for JavaScript © 2009 Kazuhiko Arase, MIT.
 
 标题使用 Ma Shan Zheng，正文采用 LXGW WenKai TC Bold 的网页子集 Yushan Kai，图标为 Lucide。
 
