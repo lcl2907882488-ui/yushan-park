@@ -7,7 +7,7 @@
 <title>一面之缘 · 玉山漫游</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<link rel="canonical" href="https://yushan-park.vercel.app/"><link rel="icon" href="data:,">
+<link rel="canonical" href="https://lcl2907882488-ui.github.io/yushan-park/"><link rel="icon" href="data:,">
 <style>
 /*! PhotoSwipe main CSS by Dmytro Semenov | photoswipe.com */
 
@@ -2029,11 +2029,11 @@ function updateBack(){
 const mobile=$('#mobile');
 function phoneAccess(){
  const box=$('#qr'),image=new Image(),link=document.createElement('a');
- image.src=asset('art/yushan-qr.png');
+ image.src=window.YU_FILES?asset('art/yushan-qr.png'):'art/yushan-qr.png?v=park-direct';
  image.alt=L('一面之缘 · 扫码入园','Scan to explore Yushan Park');
- image.width=image.height=820;
- link.href='https://yushan-park.vercel.app/';
- link.textContent='yushan-park.vercel.app';
+ image.width=image.height=980;
+ link.href='https://lcl2907882488-ui.github.io/yushan-park/';
+ link.textContent=L('一面之缘 · 玉山漫游','A Bowl in Yushan');
  link.target='_blank';link.rel='noopener';
  box.replaceChildren(image,link);
  $('#mobile p').textContent=L('扫码入园，长按可保存。','Scan to enter. Press and hold to save.');
